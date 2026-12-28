@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  padding: 20px;
+  font-size: 22px;
+  text-align: center;
+  background: #1e293b;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.8);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #334155;
+}
+
+.input-box {
+  display: flex;
+  padding: 10px;
+  background: #1e293b;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.input-box button {
+  margin-left: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+}
