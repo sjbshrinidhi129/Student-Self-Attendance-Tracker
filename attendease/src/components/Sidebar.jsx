@@ -19,7 +19,7 @@ const menuItems = [
   { name: "Bunk Calculator", icon: Calculator },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ activePage, setActivePage }) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -30,31 +30,44 @@ export default function Sidebar() {
       <p className="menu-heading">MAIN MENU</p>
 
       <nav>
-        {menuItems.map((item, index) => {
+        {menuItems.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div
+            <button
               key={item.name}
-              className={`menu-item ${index === 0 ? "active" : ""}`}
+              className={`menu-item ${
+                activePage === item.name ? "active" : ""
+              }`}
+              onClick={() => setActivePage(item.name)}
             >
               <Icon size={19} />
               <span>{item.name}</span>
-            </div>
+            </button>
           );
         })}
       </nav>
 
       <div className="sidebar-bottom">
-        <div className="menu-item">
+        <button
+          className={`menu-item ${
+            activePage === "My Profile" ? "active" : ""
+          }`}
+          onClick={() => setActivePage("My Profile")}
+        >
           <UserRound size={19} />
           <span>My Profile</span>
-        </div>
+        </button>
 
-        <div className="menu-item">
+        <button
+          className={`menu-item ${
+            activePage === "Settings" ? "active" : ""
+          }`}
+          onClick={() => setActivePage("Settings")}
+        >
           <Settings size={19} />
           <span>Settings</span>
-        </div>
+        </button>
 
         <div className="profile-mini">
           <div className="avatar">S</div>

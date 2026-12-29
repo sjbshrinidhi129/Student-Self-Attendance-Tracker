@@ -454,3 +454,143 @@ body {
     font-size: 10px;
   }
 }
+/* Navigation buttons */
+
+.menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Mobile-first bottom navigation */
+
+@media (max-width: 700px) {
+
+  .app-container {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    padding: 5px 4px;
+    z-index: 1000;
+    background: #111827;
+    border-top: 1px solid #334155;
+  }
+
+  .sidebar .brand,
+  .sidebar .menu-heading,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .sidebar .menu-item {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 2px;
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  .sidebar .menu-item span {
+    display: block;
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .sidebar .menu-item.active {
+    background: #4f46e5;
+  }
+
+  .dashboard {
+    width: 100%;
+    padding: 16px 14px 90px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .topbar h2 {
+    font-size: 23px;
+  }
+
+  .welcome-banner {
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 23px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 23px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .subject-progress {
+    width: 75px;
+  }
+
+  .subject-row {
+    gap: 8px;
+  }
+
+  .subject-info {
+    gap: 8px;
+  }
+
+  .subject-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .notice {
+    margin-top: 15px;
+  }
+}

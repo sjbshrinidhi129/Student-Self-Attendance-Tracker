@@ -21,7 +21,7 @@ const todayClasses = [
   { time: "01:00 PM", subject: "Operating Systems", room: "Room 305" }
 ];
 
-export default function Dashboard() {
+export default function Dashboard({ setActivePage }) {
   const total = subjects.reduce((sum, s) => sum + s.total, 0);
   const attended = subjects.reduce((sum, s) => sum + s.attended, 0);
   const percentage = ((attended / total) * 100).toFixed(1);
@@ -50,9 +50,12 @@ export default function Dashboard() {
           <span className="welcome-label">STUDENT OVERVIEW</span>
           <h1>Hello, Shrinidhi! 👋</h1>
           <p>Keep track of your classes and stay on top of your attendance.</p>
-          <button className="banner-button">
-            <CalendarCheck size={17} /> Manage Attendance
-          </button>
+          <button
+  className="banner-button"
+  onClick={() => setActivePage("Attendance")}
+>
+  <CalendarCheck size={17} /> Manage Attendance
+</button>
         </div>
 
         <div className="banner-icon">
@@ -100,7 +103,12 @@ export default function Dashboard() {
               <h3>Subject-wise Attendance</h3>
               <p>Your attendance performance</p>
             </div>
-            <button className="view-button">View All</button>
+            <button
+  className="view-button"
+  onClick={() => setActivePage("My Subjects")}
+>
+  View All
+</button>
           </div>
 
           {subjects.map((subject) => {
@@ -155,9 +163,12 @@ export default function Dashboard() {
             </div>
           ))}
 
-          <button className="add-class-button">
-            <Plus size={17} /> Add Extra Class
-          </button>
+          <button
+  className="add-class-button"
+  onClick={() => setActivePage("Attendance")}
+>
+  <Plus size={17} /> Add Extra Class
+</button>
         </section>
 
       </div>
