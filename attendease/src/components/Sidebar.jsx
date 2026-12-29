@@ -16,20 +16,34 @@ const menuItems = [
   { name: "My Subjects", icon: BookOpen },
   { name: "Attendance", icon: ClipboardCheck },
   { name: "Attendance History", icon: History },
-  { name: "Bunk Calculator", icon: Calculator },
+  { name: "Bunk Calculator", icon: Calculator }
 ];
 
 export default function Sidebar({ activePage, setActivePage }) {
   return (
-    <aside className="sidebar">
-      <div className="brand">
+    <aside
+      className="sidebar"
+      style={{
+        position: "sticky",
+        top: 0,
+        height: "100vh",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        flexShrink: 0,
+        overflow: "hidden"
+      }}
+    >
+      <div className="brand" style={{ flexShrink: 0 }}>
         <GraduationCap size={30} />
         <span>AttendEase</span>
       </div>
 
-      <p className="menu-heading">MAIN MENU</p>
+      <p className="menu-heading" style={{ flexShrink: 0 }}>
+        MAIN MENU
+      </p>
 
-      <nav>
+      <nav style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto" }}>
         {menuItems.map((item) => {
           const Icon = item.icon;
 
@@ -48,7 +62,7 @@ export default function Sidebar({ activePage, setActivePage }) {
         })}
       </nav>
 
-      <div className="sidebar-bottom">
+      <div className="sidebar-bottom" style={{ flexShrink: 0 }}>
         <button
           className={`menu-item ${
             activePage === "My Profile" ? "active" : ""
@@ -79,4 +93,4 @@ export default function Sidebar({ activePage, setActivePage }) {
       </div>
     </aside>
   );
-}
+}s

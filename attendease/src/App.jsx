@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Subjects from "./pages/Subjects";
 import Attendance from "./pages/Attendance";
 import AttendanceHistory from "./pages/AttendanceHistory";
+import BunkCalculator from "./pages/BunkCalculator";
 import "./App.css";
 
 function App() {
@@ -24,6 +25,8 @@ function App() {
         <Attendance />
       ) : activePage === "Attendance History" ? (
         <AttendanceHistory />
+        ) : activePage === "Bunk Calculator" ? (
+  <BunkCalculator />
       ) : (
         <main className="dashboard">
           <header className="topbar">
