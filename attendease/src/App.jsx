@@ -1,6 +1,9 @@
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
+import Subjects from "./pages/Subjects";
+import Attendance from "./pages/Attendance";
+import AttendanceHistory from "./pages/AttendanceHistory";
 import "./App.css";
 
 function App() {
@@ -15,6 +18,12 @@ function App() {
 
       {activePage === "Dashboard" ? (
         <Dashboard setActivePage={setActivePage} />
+      ) : activePage === "My Subjects" ? (
+        <Subjects />
+      ) : activePage === "Attendance" ? (
+        <Attendance />
+      ) : activePage === "Attendance History" ? (
+        <AttendanceHistory />
       ) : (
         <main className="dashboard">
           <header className="topbar">
